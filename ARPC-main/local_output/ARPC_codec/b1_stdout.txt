@@ -1,0 +1,76 @@
+[03-17 13:20:39] (/code/ARPC-main/train.py, line 592)=> [rk 0] ValueError
+[03-17 13:20:39] (/code/ARPC-main/train.py, line 597)=> [err]:
+trying to initialize the default process group twice!
+
+
+
+
+
+
+
+=======================================================   RESTART [03-17 13:24:38]   =======================================================
+[03-17 13:24:39] (/dataset_t2i_iterable.py, line 120)=> self.dynamic_resolution_across_gpus: 1
+[03-17 13:24:39] (/dataset_t2i_iterable.py, line 121)=> self.enable_dynamic_length_prompt: 1
+[03-17 13:24:39] (/dataset_t2i_iterable.py, line 122)=> self.buffer_size: 30000
+[03-17 13:24:39] (/dataset_t2i_iterable.py, line 160)=> [data preprocess] split_meta_files
+[03-17 13:24:39] (/dataset_t2i_iterable.py, line 185)=> [data preprocess] split_meta_files done
+[03-17 13:24:39] (/dataset_t2i_iterable.py, line 131)=> num_replicas: 1, rank: 0, dataloader_workers: 8, seed:1773725079, samples_div_gpus_workers_batchsize_2batches: 0
+[03-17 13:24:39] (/code/ARPC-main/train.py, line 281)=> args.batch_size=8, vbs=12
+[03-17 13:24:39] (/code/ARPC-main/train.py, line 285)=> len(dataloader): 0, len(dataset): 0, total_samples: 0
+[03-17 13:24:39] (/code/ARPC-main/train.py, line 286)=> [dataloader] gbs=8, lbs=8, iters_train=0, type(train_set)=T2IIterableDataset
+[03-17 13:24:39] (/code/ARPC-main/train.py, line  55)=> train_h_div_w_list=[]
+[03-17 13:24:39] (/code/ARPC-main/train.py, line  59)=> Load vae form weights/infinity_vae_d16.pth
+[03-17 13:24:40] (n/infinity/utils/load.py, line  72)=> [create gpt_wo_ddp] constructor kw={'pretrained': False, 'global_pool': '', 'text_channels': 2048, 'text_maxlen': 512, 'norm_eps': 1e-06, 'rms_norm': False, 'shared_aln': True, 'head_aln': True, 'cond_drop_rate': 0.1, 'rand_uncond': False, 'drop_rate': 0.0, 'cross_attn_layer_scale': -1, 'nm0': False, 'tau': 1, 'cos_attn': True, 'swiglu': False, 'raw_scale_schedule': None, 'head_depth': 1, 'top_p': 0.0, 'top_k': 0.0, 'customized_flash_attn': False, 'fused_mlp': False, 'fused_norm': False, 'checkpointing': 'full-block', 'pad_to_multiplier': 128, 'use_flex_attn': True, 'batch_size': 8, 'add_lvl_embeding_only_first_block': 1, 'use_bit_label': 1, 'rope2d_each_sa_layer': 1, 'rope2d_normalized_by_hw': 2, 'pn': '1M', 'train_h_div_w_list': [], 'always_training_scales': 100, 'apply_spatial_patchify': 0}
+
+[03-17 13:24:40] (n/infinity/utils/load.py, line  76)=> model_str='infinity_2bc8'
+[03-17 13:24:40] (inity/models/infinity.py, line 136)=> self.codebook_dim: 16, self.add_lvl_embeding_only_first_block: 1,             self.use_bit_label: 1, self.rope2d_each_sa_layer: 1, self.rope2d_normalized_by_hw: 2
+[03-17 13:24:42] (inity/models/infinity.py, line 307)=> ====== apply flex attn hdivw: 0.666 scales: 13 ======
+[03-17 13:24:46] (/code/ARPC-main/train.py, line 592)=> [rk 0] BackendCompilerFailed
+[03-17 13:24:46] (/code/ARPC-main/train.py, line 597)=> [err]:
+backend='inductor' raised:
+RuntimeError: Found NVIDIA GeForce GTX 1080 Ti which is too old to be supported by the triton GPU compiler, which is used as the backend. Triton only supports devices of CUDA Capability >= 7.0, but your device is of CUDA capability 6.1
+
+Set TORCH_LOGS="+dynamo" and TORCHDYNAMO_VERBOSE=1 for more information
+
+
+You can suppress this exception and fall back to eager by setting:
+    import torch._dynamo
+    torch._dynamo.config.suppress_errors = True
+
+
+
+
+
+
+
+
+=======================================================   RESTART [03-17 13:26:26]   =======================================================
+[03-17 13:26:26] (/dataset_t2i_iterable.py, line 120)=> self.dynamic_resolution_across_gpus: 1
+[03-17 13:26:26] (/dataset_t2i_iterable.py, line 121)=> self.enable_dynamic_length_prompt: 1
+[03-17 13:26:26] (/dataset_t2i_iterable.py, line 122)=> self.buffer_size: 30000
+[03-17 13:26:26] (/dataset_t2i_iterable.py, line 160)=> [data preprocess] split_meta_files
+[03-17 13:26:26] (/dataset_t2i_iterable.py, line 185)=> [data preprocess] split_meta_files done
+[03-17 13:26:26] (/dataset_t2i_iterable.py, line 131)=> num_replicas: 1, rank: 0, dataloader_workers: 8, seed:1773725186, samples_div_gpus_workers_batchsize_2batches: 0
+[03-17 13:26:26] (/code/ARPC-main/train.py, line 281)=> args.batch_size=8, vbs=12
+[03-17 13:26:26] (/code/ARPC-main/train.py, line 285)=> len(dataloader): 0, len(dataset): 0, total_samples: 0
+[03-17 13:26:26] (/code/ARPC-main/train.py, line 286)=> [dataloader] gbs=8, lbs=8, iters_train=0, type(train_set)=T2IIterableDataset
+[03-17 13:26:26] (/code/ARPC-main/train.py, line  55)=> train_h_div_w_list=[]
+[03-17 13:26:26] (/code/ARPC-main/train.py, line  59)=> Load vae form weights/infinity_vae_d16.pth
+[03-17 13:26:28] (n/infinity/utils/load.py, line  72)=> [create gpt_wo_ddp] constructor kw={'pretrained': False, 'global_pool': '', 'text_channels': 2048, 'text_maxlen': 512, 'norm_eps': 1e-06, 'rms_norm': False, 'shared_aln': True, 'head_aln': True, 'cond_drop_rate': 0.1, 'rand_uncond': False, 'drop_rate': 0.0, 'cross_attn_layer_scale': -1, 'nm0': False, 'tau': 1, 'cos_attn': True, 'swiglu': False, 'raw_scale_schedule': None, 'head_depth': 1, 'top_p': 0.0, 'top_k': 0.0, 'customized_flash_attn': False, 'fused_mlp': False, 'fused_norm': False, 'checkpointing': 'full-block', 'pad_to_multiplier': 128, 'use_flex_attn': False, 'batch_size': 8, 'add_lvl_embeding_only_first_block': 1, 'use_bit_label': 1, 'rope2d_each_sa_layer': 1, 'rope2d_normalized_by_hw': 2, 'pn': '1M', 'train_h_div_w_list': [], 'always_training_scales': 100, 'apply_spatial_patchify': 0}
+
+[03-17 13:26:28] (n/infinity/utils/load.py, line  76)=> model_str='infinity_2bc8'
+[03-17 13:26:28] (inity/models/infinity.py, line 136)=> self.codebook_dim: 16, self.add_lvl_embeding_only_first_block: 1,             self.use_bit_label: 1, self.rope2d_each_sa_layer: 1, self.rope2d_normalized_by_hw: 2
+[03-17 13:26:29] (inity/models/infinity.py, line 277)=> self.num_blocks_in_a_chunk=4, depth=32, block_chunks=8
+[03-17 13:26:29] (inity/models/infinity.py, line 285)=> 
+[constructor]  ==== customized_flash_attn=False (using_flash=0/32), fused_mlp=False (fused_mlp=0/32) ==== 
+    [Infinity config ] embed_dim=2048, num_heads=16, depth=32, mlp_ratio=4, swiglu=False num_blocks_in_a_chunk=4
+    [drop ratios] drop_rate=0.0, drop_path_rate=0.1 (tensor([0.0000, 0.0032, 0.0065, 0.0097, 0.0129, 0.0161, 0.0194, 0.0226, 0.0258,
+        0.0290, 0.0323, 0.0355, 0.0387, 0.0419, 0.0452, 0.0484, 0.0516, 0.0548,
+        0.0581, 0.0613, 0.0645, 0.0677, 0.0710, 0.0742, 0.0774, 0.0806, 0.0839,
+        0.0871, 0.0903, 0.0935, 0.0968, 0.1000]))
+
+[03-17 13:26:34] (ity/models/init_param.py, line  15)=> [init_weights] Infinity with std=0.02
+[03-17 13:26:34] (/code/ARPC-main/train.py, line 123)=> args.rush_resume='weights/infinity_2b_reg.pth'
+[03-17 13:26:35] (/code/ARPC-main/train.py, line 592)=> [rk 0] FileNotFoundError
+[03-17 13:26:35] (/code/ARPC-main/train.py, line 597)=> [err]:
+[Errno 2] No such file or directory: 'weights/infinity_2b_reg.pth'
